@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const SPEED = 300.0
+const SPEED = 200.0
 const JUMP_FORCE = -400.0
 
 @onready var animation := $AnimatedSprite2D
@@ -25,10 +25,13 @@ func _physics_process(delta: float) -> void:
 	# Movimento (ATUALIZA O ESTADO DO CHÃO AQUI)
 	move_and_slide()
 
-	# Animações (AGORA o is_on_floor() é confiável)
+	# Animações (AGORA o is_on_floor() é confiável, sempre lembrar que em animações ele sempre tem que ser depois do Move_and_slide)
 	if not is_on_floor():
 		animation.play("jump")
 	elif direction != 0:
 		animation.play("run")
 	else:
 		animation.play("idle")
+
+# concertar a inercia dos pulos (nao deve continuar andando no ar se n tem mais impulso, entao a gravidade assume, so se movimentando no eixo y)
+# 
