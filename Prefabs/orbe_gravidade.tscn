@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://c5q23y5ss3wli"]
+
+[ext_resource type="Script" uid="uid://73y6dan217vg" path="res://Scripts/orbe_gravidade.gd" id="1_3ritd"]
+[ext_resource type="Texture2D" uid="uid://b7xc33dhfmirr" path="res://Assets/ORBS_GODOT.png" id="2_no2h6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3ritd"]
+radius = 80.399
+
+[node name="orbe_gravidade" type="Area2D"]
+gravity_space_override = 3
+gravity_point = true
+linear_damp_space_override = 3
+linear_damp = 0.8
+script = ExtResource("1_3ritd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(1.3, 1.3)
+shape = SubResource("CircleShape2D_3ritd")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(3.9999998, 3)
+scale = Vector2(4, 4)
+texture = ExtResource("2_no2h6")
+
+[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
+[connection signal="body_shape_exited" from="." to="." method="_on_body_shape_exited"]
